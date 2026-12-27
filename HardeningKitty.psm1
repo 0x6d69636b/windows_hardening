@@ -848,7 +848,7 @@
     #
     # Start Main
     #
-    $HardeningKittyVersion = "0.9.5-1792740671"
+    $HardeningKittyVersion = "0.9.5-1798360963"
 
     #
     # Finding list integrity
@@ -2330,8 +2330,10 @@
                 # AllocateDASD => Devices: Allowed to format and eject removable media
                 # ScRemoveOption => Interactive logon: Smart card removal behavior
                 # AutoAdminLogon => MSS: (AutoAdminLogon) Enable Automatic Logon (not recommended)
+                # MP_FORCE_USE_SANDBOX => Microsoft Defender Antivirus: Enable sandboxing for Microsoft Defender Antivirus
+                # 
                 #
-                If ($Finding.RegistryItem -eq "MitigationOptions_FontBocking" -Or $Finding.RegistryItem -eq "Retention" -Or $Finding.RegistryItem -eq "AllocateDASD" -Or $Finding.RegistryItem -eq "ScRemoveOption" -Or $Finding.RegistryItem -eq "AutoAdminLogon") {
+                If ($Finding.RegistryItem -eq "MitigationOptions_FontBocking" -Or $Finding.RegistryItem -eq "Retention" -Or $Finding.RegistryItem -eq "AllocateDASD" -Or $Finding.RegistryItem -eq "ScRemoveOption" -Or $Finding.RegistryItem -eq "AutoAdminLogon" -Or $Finding.RegistryItem -eq "MP_FORCE_USE_SANDBOX") {
                     $RegType = "String"
                 } ElseIf ($Finding.RegistryItem -eq "Machine" -Or $Finding.RegistryItem -eq "EccCurves" -Or $Finding.RegistryItem -eq "NullSessionPipes" -Or $Finding.RegistryItem -eq "NullSessionShares") {
                     $RegType = "MultiString"
